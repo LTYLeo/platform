@@ -384,6 +384,7 @@ window.TAI_I18N.zh = {
   "Hao Mingqiting": "郝鸣琦婷",
   "Wang Kunxu": "王堃旭",
   "Zhang Yichi": "张一驰",
+  "Executive Team": "执行层",
   "Board of Directors & Governance": "董事会与治理架构",
   "TAI Research operates under a structure that combines “Founder-Centric Leadership” with “Modern Corporate Governance.” The Board of Directors serves as the highest decision-making body, representing shareholder interests and overseeing the company’s strategic execution.": "TAI Research 实行“创始人核心领导”与“现代公司治理”相结合的结构。董事会作为最高决策机构，代表股东利益，监督并支持公司战略的落地。",
   "Board Members": "董事会成员",
