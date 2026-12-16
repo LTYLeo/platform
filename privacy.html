@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy &amp; Terms - TAI Developer Platform</title>
+  <title>Privacy Policy &amp; Terms of Service - TAI Developer Platform</title>
   <link rel="icon" href="favicon.png" />
 
   <!-- Locale must be decided before first paint so Chinese users never see an English flash -->
@@ -38,29 +38,6 @@
   </script>
   <link rel="stylesheet" href="theme.css?v=647715e525" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <style>
-    /* page-specific: overall status head, incident meta rows, metrics figures */
-    .status-head {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-    .status-head h2 { margin: 0; }
-    .incident-meta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .incident-impact { font-size: 13px; color: var(--muted); }
-    .incident-impact strong { color: #cbd5e6; font-weight: 600; }
-    .metric-figures { margin-top: 16px; font-size: 14px; }
-    .metric-figures p { color: var(--muted); margin-bottom: 6px; }
-    .metric-figures strong { color: var(--text); font-weight: 500; }
-    .status-cta { text-align: center; margin-top: 28px; }
-  </style>
 </head>
 <body>
   <!-- Navbar -->
@@ -86,172 +63,297 @@
 
 <main class="container-narrow">
     <section class="page-hero">
-      <h1>Privacy &amp; Terms</h1>
+      <h1>Privacy Policy &amp; Terms of Service</h1>
       <p class="lead">
-        What we collect, what we do with it, and — just as importantly — what you
-        should not expect from a service run by six students.
+        This policy explains what information TAI Research collects when you use the
+        Developer Platform, how we use and protect it, and the terms that govern your
+        use of the Service.
+      </p>
+      <p class="muted small">Effective date: December 16, 2026</p>
+    </section>
+
+    <section class="section-plain">
+      <h2>1. Overview and Acceptance</h2>
+      <p>
+        This Privacy Policy and Terms of Service (together, these "Terms") applies to
+        the TAI Developer Platform website, its application programming interfaces,
+        dashboard, Playground and related services (the "Service"), operated by TAI
+        Research ("we", "us" or "our").
+      </p>
+      <p>
+        By creating an account, accessing the Service or using the API, you agree to
+        these Terms. If you do not agree, you must not use the Service.
       </p>
     </section>
 
-    <!-- The most important section on this page, so it comes first. -->
     <section class="section-plain">
-      <div class="card" style="border-color: rgba(255,196,0,.35); background: rgba(255,196,0,.05);">
-        <h2 style="margin-top:0; font-size:22px;">
-          <i class="fas fa-flask" style="margin-right:10px; color:#ffc400;"></i>Everything here is a research preview
-        </h2>
-        <p>
-          The Developer Platform, the API and Sigma are all <strong>research
-          previews</strong>. They exist so we can learn, publish what we build, and
-          let people try the models — not to run anyone's business.
-        </p>
-        <p>
-          We are a <strong>high-school team</strong>. This is maintained around
-          schoolwork, exams and holidays, by people who also have homework. There is
-          no on-call rota, no support contract, and nobody watching a dashboard at
-          3am.
-        </p>
-        <p style="margin-bottom:0;"><strong>What that means in practice:</strong></p>
-        <ul class="guideline-list" style="margin-top:10px;">
-          <li><i class="fas fa-triangle-exclamation" style="color:#ffc400;"></i><span>
-            <strong>Long outages are possible.</strong> Days, not minutes. It can go
-            down because a laptop is shut, an exam week starts, a tunnel expires, or
-            a power cut happens.
-          </span></li>
-          <li><i class="fas fa-triangle-exclamation" style="color:#ffc400;"></i><span>
-            <strong>Response to problems is not real-time.</strong> Issues reported
-            today may be looked at next weekend.
-          </span></li>
-          <li><i class="fas fa-triangle-exclamation" style="color:#ffc400;"></i><span>
-            <strong>Breaking changes can happen without much notice.</strong> Model
-            names, limits and request formats may change as we improve things.
-          </span></li>
-          <li><i class="fas fa-ban" style="color:#ff7b72;"></i><span>
-            <strong>Do not build a production service on this.</strong> If you have,
-            or expect to have, a large number of users, please use a provider with a
-            real SLA. We are not one, and we would rather say so now than have you
-            find out during your own outage.
-          </span></li>
-        </ul>
-        <p style="margin-top:16px;">
-          We are continuing to improve the backend and the hardware behind it —
-          better inference machines, redundancy, monitoring and backups. Those
-          improvements are the plan, but they are not promises with dates attached.
-        </p>
-      </div>
+      <h2>2. Research Preview</h2>
+      <p>
+        The Service is a research preview operated by a student research team. It is
+        provided on an "as is" and "as available" basis. We do not guarantee that the
+        Service will be uninterrupted, secure, timely, accurate or error-free, and we
+        do not offer a service-level agreement.
+      </p>
+      <p>
+        We may change, suspend or discontinue all or part of the Service at any time,
+        including model availability, features, limits and pricing. This may occur
+        because of limited computing resources, maintenance, security issues or other
+        operational reasons.
+      </p>
+      <p>
+        You should not use the Service for production, mission-critical, high-risk or
+        regulated applications. Model outputs may be inaccurate, incomplete or
+        unsuitable for your purpose, and you are responsible for evaluating them
+        before relying on them.
+      </p>
     </section>
 
     <section class="section-plain">
-      <h2>What we collect</h2>
+      <h2>3. Information We Collect</h2>
+      <p>We collect the following categories of information when you use the Service:</p>
+
       <div class="table-wrap">
         <table class="styled-table">
-          <thead><tr><th>Data</th><th>Why</th></tr></thead>
+          <thead><tr><th>Information</th><th>Purpose</th></tr></thead>
           <tbody>
             <tr>
-              <td><strong>Email and display name</strong></td>
-              <td>To identify your account. Your email is the login identifier.</td>
+              <td>Account information</td>
+              <td>Email address and display name, used to create and identify your account and to communicate with you about the Service.</td>
             </tr>
             <tr>
-              <td><strong>Password</strong></td>
-              <td>Stored only as a salted hash (scrypt). We cannot read it and cannot
-                  recover it — a forgotten password needs an admin reset.</td>
+              <td>Password</td>
+              <td>Stored only as a salted hash. We cannot read or recover your password.</td>
             </tr>
             <tr>
-              <td><strong>API keys</strong></td>
-              <td>Stored as a SHA-256 fingerprint plus a short display prefix. The full
-                  key is shown once at creation and never again.</td>
+              <td>API keys</td>
+              <td>Stored as a hash and a short display prefix. The full key is shown only once, at creation.</td>
             </tr>
             <tr>
-              <td><strong>Usage records</strong></td>
-              <td>Per request: model, input and output token counts, cost and a
-                  timestamp. This is what your usage page and any billing are built on.</td>
+              <td>Usage records</td>
+              <td>Model, input and output token counts, cost and timestamp for each request, used for usage reporting, quotas and billing.</td>
             </tr>
             <tr>
-              <td><strong>Conversation content</strong></td>
-              <td>Messages you send through Sigma or through threads are stored so the
-                  conversation can continue. Stateless <code class="code-inline">/api/v1/chat</code>
-                  calls are not stored as conversations.</td>
+              <td>Conversation content</td>
+              <td>Messages sent through Sigma or through threads, stored so that the conversation can continue. Stateless API chat calls are not stored as conversations.</td>
             </tr>
             <tr>
-              <td><strong>Login attempts</strong></td>
-              <td>Email and IP address, kept briefly, to slow down password guessing.</td>
+              <td>Security information</td>
+              <td>IP address, login attempts and timestamps, retained briefly to prevent abuse and protect accounts.</td>
+            </tr>
+            <tr>
+              <td>Billing correspondence</td>
+              <td>Emails exchanged when you contact us to add credit, together with records of credit applied to your account.</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
 
-    <section class="section-plain">
-      <h2>What we do with it</h2>
-      <ul>
-        <li>Operate the service: authenticate you, run your requests, show your usage.</li>
-        <li>Meter usage so credits and balances work.</li>
-        <li>Block abuse, such as automated password guessing.</li>
-      </ul>
       <p>
-        <strong>We do not sell your data, and we do not use your conversations to
-        train models.</strong> If we ever want to use published conversations as
-        training data, we will ask first and make it opt-in.
+        We do not intentionally collect special categories of personal data. Please do
+        not submit sensitive personal information through the Service.
       </p>
     </section>
 
     <section class="section-plain">
-      <h2>Where it runs</h2>
+      <h2>4. Cookies and Local Storage</h2>
       <p>
-        The API runs on a machine in a home, reached through a tunnel. The
-        documentation and the dashboard are static files on GitHub Pages. In
-        practice that means two third parties see something:
+        We use a strictly necessary session cookie to keep you signed in while you use
+        the platform. Your browser may also store preferences such as your selected
+        language, and the Playground may store an API key that you enter so that you
+        do not need to re-enter it.
       </p>
-      <ul>
-        <li><strong>GitHub Pages</strong> serves the pages you are reading, and sees
-            your IP address like any website host.</li>
-        <li><strong>The tunnel provider</strong> (ngrok) relays API traffic, so it
-            sees the requests in transit. Traffic is TLS-encrypted end to end, but
-            the tunnel terminates it.</li>
-      </ul>
-      <p class="muted small">
-        If you are not comfortable with a home-hosted service and a tunnel, you
-        should not use this one. That is a reasonable position and we would not
-        argue with it.
-      </p>
-    </section>
-
-    <section class="section-plain">
-      <h2>Keeping and deleting</h2>
-      <ul>
-        <li><strong>Conversations</strong> stay until you delete them, from Sigma or
-            through the API.</li>
-        <li><strong>Usage records</strong> are kept while the account exists, because
-            they are what credits and usage reports are computed from.</li>
-        <li><strong>API keys</strong> can be revoked at any time and stop working
-            immediately.</li>
-        <li><strong>Account deletion</strong> is not self-service yet — ask us and we
-            will remove the account and its data.</li>
-      </ul>
-      <p class="muted small">
-        One caveat we would rather state: backups and logs are not yet as thorough
-        as they should be, so a deletion request is handled by hand rather than by a
-        guaranteed pipeline.
-      </p>
-    </section>
-
-    <section class="section-plain">
-      <h2>Not a legal document</h2>
       <p>
-        We are a student team, not a company, and this page is plain-language
-        rather than a contract. There is no warranty of availability, fitness or
-        data retention. Use the service for what it is — a preview of models we are
-        proud of — and keep anything you cannot afford to lose somewhere else.
+        We do not use advertising cookies or third-party tracking technologies. You
+        can clear local storage or cookies through your browser settings, but some
+        features may then stop working.
       </p>
     </section>
 
     <section class="section-plain">
-      <div class="section-head">
-        <h2>Questions</h2>
-        <p>If something here is unclear, or you want your data removed, ask us.</p>
-      </div>
-      <div class="btn-row center">
+      <h2>5. How We Use Information</h2>
+      <p>
+        We use information to: provide, operate and maintain the Service; authenticate
+        users and manage accounts and API keys; process requests and maintain usage
+        and credit records; detect and prevent fraud, abuse and security incidents;
+        respond to support requests and enforce these Terms; and comply with
+        applicable law.
+      </p>
+      <p>
+        We process personal data where necessary to provide the Service, to comply
+        with legal obligations and for our legitimate interests in operating and
+        securing the Service.
+      </p>
+      <p>
+        We do not sell or rent personal information. We do not use your conversations
+        or API requests to train models. If we ever wish to use conversations that
+        you have made public as training data, we will ask for your prior opt-in
+        consent.
+      </p>
+    </section>
+
+    <section class="section-plain">
+      <h2>6. How We Share Information</h2>
+      <p>
+        We share personal information only as described in this section. We use
+        service providers to host the website, relay API traffic, deliver email and
+        otherwise support the Service; these providers process information on our
+        instructions and only as needed to provide those services.
+      </p>
+      <p>
+        The website is hosted on GitHub Pages and API traffic is relayed through a
+        reverse-proxy tunneling service. These providers may process IP addresses and
+        request data as part of providing hosting and network connectivity.
+      </p>
+      <p>
+        We may also disclose information if required by law, or if we reasonably
+        believe that disclosure is necessary to protect the rights, safety or security
+        of TAI Research, our users or others. We do not share personal information
+        with third parties for their own marketing purposes.
+      </p>
+    </section>
+
+    <section class="section-plain">
+      <h2>7. Data Retention and Deletion</h2>
+      <p>
+        We retain personal information only for as long as necessary for the purposes
+        described in these Terms. Account information is retained while your account
+        exists. Usage and credit records are retained while the account exists and
+        for a reasonable period afterward where needed for accounting, dispute
+        resolution, security or legal compliance.
+      </p>
+      <p>
+        Conversation content is retained until you delete the conversation through the
+        Service or your account is deleted. Security and login information is retained
+        for a limited period. API keys may be revoked at any time.
+      </p>
+      <p>
+        Account deletion is currently handled manually. You may request deletion by
+        emailing contact@tairesearch.net. After verifying your request, we will delete
+        or anonymise your account and associated personal information within a
+        reasonable period, except where we are required or permitted to retain it.
+        Backup and log copies may persist for a limited time.
+      </p>
+    </section>
+
+    <section class="section-plain">
+      <h2>8. Security</h2>
+      <p>
+        We use reasonable technical and organisational measures to protect personal
+        information, including hashing passwords, storing API keys as hashes with a
+        short prefix, and encrypting traffic in transit. However, no method of
+        transmission or storage is completely secure, and we cannot guarantee absolute
+        security.
+      </p>
+      <p>
+        You are responsible for keeping your password and API keys confidential. If
+        you believe your account or a key has been compromised, contact us promptly.
+      </p>
+    </section>
+
+    <section class="section-plain">
+      <h2>9. Your Rights</h2>
+      <p>
+        Depending on your jurisdiction, you may have the right to access, correct,
+        delete or restrict the processing of your personal information, to object to
+        certain processing, to receive a portable copy of your data and to lodge a
+        complaint with a supervisory authority. You may also withdraw consent where
+        processing is based on consent.
+      </p>
+      <p>
+        To exercise these rights, email contact@tairesearch.net. We may need to verify
+        your identity before responding. We will handle requests in accordance with
+        applicable law.
+      </p>
+    </section>
+
+    <section class="section-plain">
+      <h2>10. Terms of Use</h2>
+
+      <h3>10.1 Accounts and Credentials</h3>
+      <p>
+        You must provide accurate account information and keep it up to date. You are
+        responsible for all activity that occurs under your account and for keeping
+        your password and API keys confidential. If you are under the age of majority
+        in your jurisdiction, you may use the Service only with the involvement of a
+        parent or guardian.
+      </p>
+
+      <h3>10.2 Acceptable Use</h3>
+      <p>
+        You agree not to use the Service: for unlawful, harmful, deceptive, abusive or
+        infringing purposes; to submit content that you do not have the right to
+        submit; to attempt to gain unauthorised access to the Service or interfere
+        with its security or operation; to bypass rate limits, quotas or billing
+        controls; to conduct automated credential attacks, excessive scraping or the
+        distribution of malware; to resell or redistribute API access without our
+        written permission; or in any way that violates applicable law.
+      </p>
+
+      <h3>10.3 User Content</h3>
+      <p>
+        You retain ownership of content that you submit. You grant TAI Research a
+        limited, non-exclusive licence to host, process and transmit that content
+        solely to provide the Service and to enforce these Terms. You are responsible
+        for ensuring that you have the rights necessary to submit your content and
+        for how you use any model outputs.
+      </p>
+
+      <h3>10.4 Intellectual Property</h3>
+      <p>
+        The Service, including its software, documentation, models, design and
+        branding, is owned by TAI Research or its licensors. Except for the limited
+        rights expressly granted to you under these Terms, no rights in the Service
+        are transferred to you.
+      </p>
+
+      <h3>10.5 Prepaid Credit</h3>
+      <p>
+        The Service operates with prepaid credit where indicated on the Pricing page.
+        Credit is added manually after payment has been confirmed. Applicable prices
+        may change, and credit may be used only on the Service. Credit has no cash
+        value and is not transferable.
+      </p>
+
+      <h3>10.6 Suspension and Termination</h3>
+      <p>
+        We may suspend or terminate your access to all or part of the Service if we
+        reasonably believe that you have violated these Terms, if necessary to protect
+        the Service or other users, or if required by law. You may stop using the
+        Service at any time and request deletion of your account.
+      </p>
+
+      <h3>10.7 Disclaimers and Limitation of Liability</h3>
+      <p>
+        The Service is provided "as is" and "as available". To the maximum extent
+        permitted by applicable law, we disclaim all warranties, express or implied,
+        including warranties of merchantability, fitness for a particular purpose and
+        non-infringement. To the maximum extent permitted by applicable law, TAI
+        Research will not be liable for any indirect, incidental, special,
+        consequential or punitive damages, or for any loss of data, profits or
+        revenue, arising out of or relating to your use of the Service. Nothing in
+        these Terms excludes or limits liability that cannot be excluded or limited
+        under applicable law.
+      </p>
+
+      <h3>10.8 Changes to These Terms</h3>
+      <p>
+        We may update these Terms from time to time. The current version will be
+        posted on this page with its effective date. Where a change is material, we
+        will take reasonable steps to notify users, such as by posting a notice on the
+        Service. Your continued use of the Service after the effective date
+        constitutes acceptance of the updated Terms.
+      </p>
+    </section>
+
+    <section class="section-plain">
+      <h2>11. Contact</h2>
+      <p>
+        Questions about these Terms or our privacy practices may be sent to
+        contact@tairesearch.net.
+      </p>
+      <div class="btn-row">
         <a href="contact.html" class="btn">Contact Us</a>
-        <a href="status.html" class="btn outline">Current Status</a>
+        <a href="mailto:contact@tairesearch.net" class="btn outline">Email Us</a>
       </div>
     </section>
   </main>
@@ -290,7 +392,7 @@
             <li><a href="about.html">About</a></li>
             <li><a href="careers.html">Careers</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html">Privacy &amp; Terms</a></li>
           </ul>
         </div>
       </div>
@@ -307,7 +409,7 @@
 
   <!-- i18n: English lives in the markup, locales/zh.js supplies the Chinese strings -->
   <script src="config.js?v=dd074658b5"></script>
-  <script src="locales/zh.js?v=e6bfce6552"></script>
+  <script src="locales/zh.js?v=e857c09d16"></script>
   <script src="i18n.js?v=ec7221fa40"></script>
   <script src="auth.js?v=414d7938ca"></script>
   <script src="billing.js?v=419cc79f6b"></script>
