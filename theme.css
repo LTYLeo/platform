@@ -430,8 +430,10 @@ nav.site-nav a.btn { color: #ffffff; }
   background: rgba(15, 20, 32, 0.6);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin-top: 8px;
+  max-width: 100%;
 }
 table.styled-table { width: 100%; border-collapse: collapse; }
 table.styled-table thead th {
@@ -469,6 +471,7 @@ table.styled-table td strong { color: var(--text); }
   margin: 16px 0;
 }
 .code-block pre { margin: 0; white-space: pre; }
+.code-block { max-width: 100%; }
 .code-inline {
   background: rgba(59, 130, 246, 0.12);
   border: 1px solid rgba(59, 130, 246, 0.25);
@@ -637,8 +640,11 @@ input[type="file"] { padding: 10px 14px; color: var(--muted); }
 .link-btn:hover { color: #ffffff; }
 
 /* --- Docs sidebar --------------------------------------------------------- */
-.docs-layout { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
-.docs-sidebar { position: sticky; top: 96px; }
+.docs-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.docs-sidebar { position: sticky; top: 96px; min-width: 0; }
+.docs-toc { min-width: 0; }
+.docs-toc-toggle { display: none; }
+.doc-body { min-width: 0; overflow-wrap: anywhere; }
 .docs-sidebar h4 {
   font-size: 12px;
   font-weight: 600;
@@ -1214,9 +1220,32 @@ html.i18n-pending body { visibility: hidden; }
 @media (max-width: 1000px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .docs-layout { grid-template-columns: 1fr; }
+  .docs-layout { grid-template-columns: minmax(0, 1fr); }
   .docs-sidebar { position: static; }
   .workspace { grid-template-columns: 1fr; }
+
+  /* 文档目录在手机上默认收起，避免把正文顶出一屏 */
+  .docs-toc-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; padding: 12px 16px; margin-bottom: 10px;
+    background: rgba(18, 24, 38, 0.9);
+    border: 1px solid var(--card-border); border-radius: 14px;
+    color: var(--text); font: inherit; font-size: 15px; font-weight: 600;
+    text-align: left; cursor: pointer;
+  }
+  .docs-toc-toggle i { transition: transform 0.2s ease; color: var(--muted); }
+  .docs-sidebar.open .docs-toc-toggle i { transform: rotate(180deg); }
+  .docs-toc {
+    display: none;
+    padding: 14px 16px 4px;
+    background: rgba(15, 20, 32, 0.72);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+  }
+  .docs-sidebar.open .docs-toc { display: block; }
+  .docs-toc h3 { margin-top: 0; }
+  .docs-toc h4:first-of-type { margin-top: 16px; }
+  .docs-sidebar a { padding: 10px 12px; }
 }
 
 @media (max-width: 900px) {
@@ -1261,6 +1290,17 @@ html.i18n-pending body { visibility: hidden; }
   h1, .h1 { font-size: 32px; }
   section { padding: 36px 0; }
   .site-header { padding: 18px 20px; }
+  .container-wide { padding: 0 16px; }
+
+  .doc-body { font-size: 15px; }
+  .doc-body h2 { font-size: 22px; margin-top: 28px; }
+  .doc-body h3 { font-size: 18px; }
+  .doc-body table.styled-table { min-width: 560px; }
+  .doc-body .table-wrap { border-radius: 14px; }
+  .doc-body .code-block { padding: 12px 14px; font-size: 12.5px; }
+  .doc-body .code-inline { font-size: 12.5px; }
+  .docs-layout { gap: 20px; }
+  .docs-toc { max-height: none; }
 }
 
 /* Billing is handled by hand, so the contact details are the point of the

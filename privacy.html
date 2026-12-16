@@ -36,7 +36,7 @@
       } catch (e) { /* private mode / no storage */ }
     })();
   </script>
-  <link rel="stylesheet" href="theme.css?v=3acf74c18e" />
+  <link rel="stylesheet" href="theme.css?v=647715e525" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     /* page-specific: overall status head, incident meta rows, metrics figures */
@@ -184,7 +184,7 @@
       <h2>What we do with it</h2>
       <ul>
         <li>Operate the service: authenticate you, run your requests, show your usage.</li>
-        <li>Meter usage so credits and redeem codes work.</li>
+        <li>Meter usage so credits and balances work.</li>
         <li>Block abuse, such as automated password guessing.</li>
       </ul>
       <p>
@@ -305,121 +305,12 @@
     </div>
   </footer>
 
-  <script>
-    // 更新最后更新时间
-    function updateLastUpdated() {
-      const now = new Date();
-      const options = {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZoneName: 'short'
-      };
-      const locale = document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en-US';
-      document.getElementById('lastUpdated').textContent = now.toLocaleDateString(locale, options);
-    }
-
-    // Re-render the timestamp when the visitor switches language
-    document.addEventListener('tai:langchange', updateLastUpdated);
-
-    // 初始更新
-    updateLastUpdated();
-
-    // 每分钟更新一次
-    setInterval(updateLastUpdated, 60000);
-  </script>
   <!-- i18n: English lives in the markup, locales/zh.js supplies the Chinese strings -->
   <script src="config.js?v=dd074658b5"></script>
-  <script src="locales/zh.js?v=d2869b61a1"></script>
+  <script src="locales/zh.js?v=e6bfce6552"></script>
   <script src="i18n.js?v=ec7221fa40"></script>
   <script src="auth.js?v=414d7938ca"></script>
-  <script src="billing.js?v=15137451a6"></script>
-  <script>
-  /* Every figure on this page is produced by a request this page actually makes.
-     Nothing is pre-filled: an outage that did not happen cannot be displayed,
-     because there is no hard-coded state to display. */
-  (function () {
-    var CONFIG = window.TAI_CONFIG || {};
-    var checks = 0;
-
-    function apiBase() { return String(CONFIG.apiBase || '').replace(/\/+$/, ''); }
-
-    function apiFetch(url, options) {
-      options = options || {};
-      options.headers = Object.assign({}, options.headers,
-                                      { 'ngrok-skip-browser-warning': 'true' });
-      return fetch(url, options);
-    }
-
-    var READY = (async function () {
-      try {
-        var res = await fetch('api-endpoint.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        var cfg = await res.json();
-        if (cfg && cfg.base_url) CONFIG.apiBase = String(cfg.base_url).replace(/\/+$/, '');
-      } catch (e) { /* keep the fallback */ }
-    })();
-
-    function row(name, desc, up, detail) {
-      var state = up ? 'status-operational' : 'status-outage';
-      var label = up ? 'Operational' : (detail || 'Unreachable');
-      return '<div class="status-row"><div>' +
-        '<div class="status-name">' + name + '</div>' +
-        '<div class="status-desc">' + desc + '</div>' +
-        '</div><div class="status-state">' +
-        '<span class="status-indicator ' + state + '"></span>' + label + '</div></div>';
-    }
-
-    async function check() {
-      await READY;
-      var base = apiBase();
-      var started = performance.now();
-      var up = false, models = 0;
-      try {
-        var res = await apiFetch(base + '/api/health', { cache: 'no-store' });
-        up = res.ok;
-        var body = await res.json().catch(function () { return {}; });
-        models = body.models_loaded || 0;
-      } catch (e) { up = false; }
-      var ms = Math.round(performance.now() - started);
-      checks += 1;
-
-      document.getElementById('serviceList').innerHTML =
-        row('TAI API', 'Accounts, API keys, usage and model access.', up) +
-        row('Playground', 'Browser client for the API.', up) +
-        row('Dashboard', 'Key management and usage reporting.', up) +
-        row('Authentication', 'Sign-in and session handling.', up) +
-        row('Billing', 'Credits, redeem codes and plans.', up);
-
-      document.getElementById('mLatency').innerText = up ? (ms + ' ms') : 'no response';
-      document.getElementById('mChecks').innerText = String(checks);
-      document.getElementById('statusChecked').innerText =
-        'Last checked ' + new Date().toLocaleTimeString() + '.';
-
-      // Personal figures need a session, so they are only fetched when there is
-      // one. TAIAuth exposes `user` and a `request` helper; using the helper keeps
-      // the base URL and auth handling in one place.
-      var auth = window.TAIAuth;
-      if (auth && auth.user) {
-        try {
-          var u = await auth.request('GET', '/usage');
-          if (u) {
-            var note = document.getElementById('mUsageNote');
-            document.getElementById('mRequests').innerText = String(u.requests_this_month || 0);
-            document.getElementById('mTokens').innerText = String(u.tokens_this_month || 0);
-            document.getElementById('mSuccess').innerText = '—';
-            if (note) note.innerText = 'Success rate is not recorded by the platform yet.';
-          }
-        } catch (e) { /* leave the sign-in note in place */ }
-      }
-    }
-
-    check();
-    setInterval(check, 30000);
-  })();
-  </script>
+  <script src="billing.js?v=419cc79f6b"></script>
   <script>
   /* The nav is hidden below 900px, so a phone needs a way to open it - without
      this the login button is unreachable and there is no way to sign in. */

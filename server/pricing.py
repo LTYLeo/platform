@@ -15,31 +15,31 @@ MODELS: dict[str, dict] = {
         "name": "GTC-2.5 mini",
         "input": 0.5,
         "output": 1.0,
-        "live": True,
+        "live": False,
     },
     "tfmf": {
         "name": "TFMF",
         "input": 0.5,
         "output": 3.0,
-        "live": True,
+        "live": False,
     },
     "giggle": {
         "name": "Giggle",
         "input": 1.0,
         "output": 5.0,
-        "live": False,
+        "live": True,
     },
     "bro": {
         "name": "Bro",
         "input": 1.0,
         "output": 5.0,
-        "live": False,
+        "live": True,
     },
     "sweetie": {
         "name": "Sweetie",
         "input": 1.0,
         "output": 5.0,
-        "live": False,
+        "live": True,
     },
 }
 

@@ -36,7 +36,7 @@
       } catch (e) { /* private mode / no storage */ }
     })();
   </script>
-  <link rel="stylesheet" href="theme.css?v=3acf74c18e" />
+  <link rel="stylesheet" href="theme.css?v=647715e525" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     /* page-specific: composer sizing + range scale labels */
@@ -158,26 +158,12 @@
           <div class="field">
             <label for="modelSelect">Model</label>
             <select id="modelSelect">
-              <option value="gtc-2.5-mini">GTC-2.5 mini</option>
-              <option value="tfmf">TFMF</option>
-              <option value="giggle" disabled>Giggle (Alters) — in training</option>
-              <option value="bro" disabled>Bro — in training</option>
-              <option value="sweetie" disabled>Sweetie — in training</option>
+              <option value="giggle">Giggle (Alters)</option>
+              <option value="bro">Bro (Alters)</option>
+              <option value="sweetie">Sweetie (Alters)</option>
             </select>
             <p class="muted tiny" style="margin-top:8px;" id="modelHint">
-              GTC-2.5 mini and TFMF are live. The Alters personas unlock once LoRA training finishes.
-            </p>
-          </div>
-
-          <div class="field" id="thinkingField" style="display:none;">
-            <label for="thinking">Reasoning</label>
-            <select id="thinking">
-              <option value="false" selected>Off — answer directly</option>
-              <option value="true">On — show the model's reasoning</option>
-            </select>
-            <p class="muted tiny" style="margin-top:8px;">
-              TFMF can think before answering. Off by default; on costs extra tokens.
-              Switching models starts a new conversation.
+              Giggle — the cyber roaster. Quick, teasing, and allergic to sympathy.
             </p>
           </div>
 
@@ -295,10 +281,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
   <script src="config.js?v=dd074658b5"></script>
-  <script src="locales/zh.js?v=d2869b61a1"></script>
+  <script src="locales/zh.js?v=e6bfce6552"></script>
   <script src="i18n.js?v=ec7221fa40"></script>
   <script src="auth.js?v=414d7938ca"></script>
-  <script src="billing.js?v=15137451a6"></script>
+  <script src="billing.js?v=419cc79f6b"></script>
   <script>
   /* Playground: a real client for /api/v1/chat.
      It uses an API key rather than the dashboard session, because the public API
@@ -314,7 +300,6 @@
     var $ = function (id) { return document.getElementById(id); };
     var keyInput = $('pgKey'), modelSelect = $('modelSelect'), tempInput = $('temperature');
     var tempValue = $('tempValue'), maxTokens = $('maxTokens'), systemPrompt = $('systemPrompt');
-    var thinkingField = $('thinkingField'), thinking = $('thinking');
     var chatScroll = $('chatScroll'), chatEmpty = $('chatEmpty'), chatInput = $('chatInput');
     var sendBtn = $('sendBtn'), usageLine = $('usageLine'), endpointInput = $('endpoint');
     var codeBlock = $('codeBlock'), codeText = $('codeText');
@@ -424,7 +409,6 @@
         max_output_tokens: parseInt(maxTokens.value, 10) || 512,
         stream: true
       };
-      if (modelSelect.value === 'tfmf') body.enable_thinking = thinking.value === 'true';
       lastCode =
         "curl " + apiBase() + "/api/v1/chat \\\n" +
         "  -H \"Authorization: Bearer $TAI_API_KEY\" \\\n" +
@@ -434,12 +418,15 @@
     }
 
     function syncModelFields() {
-      var isTfmf = modelSelect.value === 'tfmf';
-      thinkingField.style.display = isTfmf ? 'block' : 'none';
-      $('modelHint').innerText = isTfmf
-        ? 'TFMF is a post-trained language model on Qwen3.5. Reasoning is optional.'
-        : 'GTC-2.5 mini is the lightweight 64M model.';
+      var tr = (window.TAIi18n && window.TAIi18n.t) ? window.TAIi18n.t : function (s) { return s; };
+      var hints = {
+        giggle: tr('Giggle — the cyber roaster. Quick, teasing, and allergic to sympathy.'),
+        bro: tr('Bro — blunt, practical answers on gaming, sports, study and tech.'),
+        sweetie: tr('Sweetie — warm and patient, a softer voice for everyday conversation.')
+      };
+      $('modelHint').innerText = hints[modelSelect.value] || '';
     }
+    document.addEventListener('tai:langchange', syncModelFields);
 
     async function send() {
       await READY;
@@ -470,7 +457,6 @@
       };
       var sys = (systemPrompt.value || '').trim();
       if (sys) body.messages.unshift({ role: 'system', content: sys });
-      if (modelSelect.value === 'tfmf') body.enable_thinking = thinking.value === 'true';
 
       var full = '';
       try {
@@ -517,8 +503,7 @@
             } else if (event === 'message.done') {
               var u = data.usage || {};
               usageLine.innerText = (u.input_tokens || 0) + ' in / ' +
-                (u.output_tokens || 0) + ' out · ¥' + (u.cost_cny || 0).toFixed(6) +
-                ((modelSelect.value === 'tfmf' && thinking.value === 'true') ? ' · reasoning on' : '');
+                (u.output_tokens || 0) + ' out · ¥' + (u.cost_cny || 0).toFixed(6);
             } else if (event === 'error') {
               reply.innerHTML = '<p class="form-error">' + esc(data.message || 'error') + '</p>';
             }
@@ -597,7 +582,7 @@
       updateCode();
       codeBlock.style.display = codeBlock.style.display === 'none' ? 'block' : 'none';
     });
-    ['modelSelect', 'temperature', 'maxTokens', 'thinking'].forEach(function (id) {
+    ['modelSelect', 'temperature', 'maxTokens'].forEach(function (id) {
       $(id).addEventListener('change', updateCode);
     });
 

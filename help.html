@@ -21,7 +21,7 @@
   </script>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="theme.css?v=3acf74c18e" />
+  <link rel="stylesheet" href="theme.css?v=647715e525" />
   <style>
     .article { padding: 34px 0; border-bottom: 1px solid var(--border-light); }
     .article:last-of-type { border-bottom: none; }
@@ -119,7 +119,7 @@
   -H "Authorization: Bearer sk-tai-..." \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "tfmf",
+    "model": "giggle",
     "messages": [{"role": "user", "content": "Hello"}]
   }'</code></pre>
 
@@ -157,20 +157,21 @@
          strictly more work than reading one.</p>
 
       <p>The live table is on the <a href="pricing.html">Pricing</a> page, which is
-         the source of truth. As a sense of scale: TFMF input is ¥0.5 per million
-         tokens and output ¥3 per million, so a typical few-hundred-token exchange
+         the source of truth. As a sense of scale: Giggle input is ¥1 per million
+         tokens and output ¥5 per million, so a typical few-hundred-token exchange
          costs a fraction of a fen.</p>
 
       <h3>Topping up</h3>
-      <p>Credit is added with <strong>redeem codes</strong>. Redeeming a code
-         applies the balance instantly; codes can also carry a plan upgrade.</p>
+      <p>To add credit, email <a href="mailto:contact@tairesearch.net">contact@tairesearch.net</a>
+         with the amount you want to add and your account email. We confirm the
+         payment and add the credit to your account by hand.</p>
 
       <div class="callout">
-        <p><strong>Why codes, and not a card form?</strong> Because this is a
+        <p><strong>Why email, and not a card form?</strong> Because this is a
         research preview run from a home server by a student team, and we are not
-        going to hold card details for it. A code moves the money and the platform
-        only ever sees "this account has ¥20 of credit" — there is no payment
-        instrument stored here to leak.</p>
+        going to hold card details for it. We take the payment through email and
+        update the balance ourselves — there is no payment instrument stored here
+        to leak.</p>
       </div>
 
       <h3>Checking usage</h3>
@@ -199,12 +200,12 @@
           </tr>
           <tr>
             <td>402</td><td><code>insufficient_balance</code></td>
-            <td>Free allowance and credit are both exhausted. Redeem a code to
+            <td>Free allowance and credit are both exhausted. Top up to
                 continue.</td>
           </tr>
           <tr>
             <td>404</td><td><code>model_not_found</code></td>
-            <td>The model name is not in the catalogue, or is not live yet. Call
+            <td>The model name is not in the catalogue, or is not currently available. Call
                 <code>GET /api/v1/models</code> for the current list rather than
                 hardcoding one.</td>
           </tr>
@@ -435,10 +436,10 @@ sleep(delay / 2 + random() * delay / 2)   // full jitter</code></pre>
   </footer>
 
   <script src="config.js?v=dd074658b5"></script>
-  <script src="locales/zh.js?v=d2869b61a1"></script>
+  <script src="locales/zh.js?v=e6bfce6552"></script>
   <script src="i18n.js?v=ec7221fa40"></script>
   <script src="auth.js?v=414d7938ca"></script>
-  <script src="billing.js?v=15137451a6"></script>
+  <script src="billing.js?v=419cc79f6b"></script>
   <script>
   /* The nav is hidden below 900px, so a phone needs a way to open it - without
      this the login button is unreachable and there is no way to sign in. */

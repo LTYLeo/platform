@@ -36,7 +36,7 @@
       } catch (e) { /* private mode / no storage */ }
     })();
   </script>
-  <link rel="stylesheet" href="theme.css?v=3acf74c18e" />
+  <link rel="stylesheet" href="theme.css?v=647715e525" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     /* page-specific: keep in-card section headings proportionate to the cards */
@@ -163,8 +163,6 @@
         <div class="btn-row" style="margin-top:18px;">
           <button class="btn" id="dashAddCredit" type="button">
             <i class="fas fa-plus-circle" style="margin-right:8px;"></i>Add Credit</button>
-          <button class="btn outline" id="dashRedeem" type="button">
-            <i class="fas fa-ticket" style="margin-right:8px;"></i>Redeem a Code</button>
         </div>
       </div>
     </section>
@@ -223,10 +221,10 @@
 
 
   <script src="config.js?v=dd074658b5"></script>
-  <script src="locales/zh.js?v=d2869b61a1"></script>
+  <script src="locales/zh.js?v=e6bfce6552"></script>
   <script src="i18n.js?v=ec7221fa40"></script>
   <script src="auth.js?v=414d7938ca"></script>
-  <script src="billing.js?v=15137451a6"></script>
+  <script src="billing.js?v=419cc79f6b"></script>
 
   <script>
     /* Dashboard: renders the signed-in user's API keys from the real API. */
@@ -397,9 +395,6 @@
   <script>
   document.getElementById('dashAddCredit').addEventListener('click', function () {
     window.TAIBilling.open('credit');
-  });
-  document.getElementById('dashRedeem').addEventListener('click', function () {
-    window.TAIBilling.open('redeem');
   });
   </script>
   <script>

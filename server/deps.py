@@ -114,7 +114,7 @@ def check_model(model_id: str) -> str:
     """Return ``model_id`` if it is a live model, else raise the contract error.
 
     ``model_not_found`` (404) for an id that does not exist at all,
-    ``model_not_available`` (409) for one that exists but is not live yet.
+    ``model_not_available`` (409) for one that exists but is not available right now.
     """
     entry = pricing.MODELS.get(model_id)
     if entry is None:
@@ -128,7 +128,7 @@ def check_model(model_id: str) -> str:
         raise fail(
             status.HTTP_409_CONFLICT,
             "model_not_available",
-            f"The model '{model_id}' exists but is not live yet",
+            f"The model '{model_id}' exists but is not currently available",
             param="model",
         )
     return model_id

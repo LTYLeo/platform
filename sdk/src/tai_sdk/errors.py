@@ -220,7 +220,7 @@ class ConflictError(APIStatusError):
 
 
 class ModelNotAvailableError(ConflictError):
-    """HTTP 409 with ``model_not_available`` — the model is not live yet."""
+    """HTTP 409 with ``model_not_available`` — the model is not available right now."""
 
     code = "model_not_available"
 

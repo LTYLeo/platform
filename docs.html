@@ -36,7 +36,7 @@
       } catch (e) { /* private mode / no storage */ }
     })();
   </script>
-  <link rel="stylesheet" href="theme.css?v=3acf74c18e" />
+  <link rel="stylesheet" href="theme.css?v=647715e525" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     /* page-specific: offset anchor targets so the sticky header never covers them */
@@ -70,7 +70,13 @@
     <section class="section-plain" style="padding-top:32px;">
       <div class="docs-layout">
         <!-- Sidebar -->
-        <aside class="docs-sidebar">
+        <aside class="docs-sidebar" id="docsSidebar">
+          <button class="docs-toc-toggle" id="docsTocToggle" type="button"
+                  aria-expanded="false" aria-controls="docsToc">
+            <span>On this page</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="docs-toc" id="docsToc">
           <h3>Documentation</h3>
 
           <h4>Getting Started</h4>
@@ -96,7 +102,7 @@
           <ul>
             <li><a href="#models">Models</a></li>
             <li><a href="#usage">Usage</a></li>
-            <li><a href="#billing">Billing &amp; Codes</a></li>
+            <li><a href="#billing">Billing</a></li>
           </ul>
 
           <h4>Reference</h4>
@@ -106,6 +112,7 @@
             <li><a href="#sdk">SDK Reference</a></li>
             <li><a href="#async">Async Client</a></li>
           </ul>
+          </div>
         </aside>
 
         <!-- Article -->
@@ -178,7 +185,7 @@
 client = TAI()          # reads TAI_API_KEY, discovers the API host
 
 reply = client.chat.create(
-    model="tfmf",
+    model="giggle",
     messages=[{"role": "user", "content": "Explain LoRA in two sentences."}],
 )
 
@@ -212,7 +219,7 @@ print(reply.usage.input_tokens, reply.usage.output_tokens, reply.usage.cost_cny)
 <pre>{
   "id": "chat_...",
   "object": "chat.completion",
-  "model": "tfmf",
+  "model": "giggle",
   "output":    { "role": "assistant", "content": "..." },
   "usage":     { "input_tokens": 12, "output_tokens": 40,
                  "cost_cny": 0.000126, "estimated": true },
@@ -241,7 +248,7 @@ print(reply.usage.input_tokens, reply.usage.output_tokens, reply.usage.cost_cny)
 <pre>from tai_sdk.types import MessageDelta, MessageDone
 
 stream = client.chat.stream(
-    model="tfmf",
+    model="giggle",
     messages=[{"role": "user", "content": "Count to five."}],
 )
 
@@ -271,7 +278,7 @@ for event in stream:
 
           <div class="code-block">
 <pre># Python: stop after roughly 200 characters
-with client.chat.stream(model="tfmf", messages=[{"role": "user", "content": "Write an essay."}]) as stream:
+with client.chat.stream(model="giggle", messages=[{"role": "user", "content": "Write an essay."}]) as stream:
     for event in stream:
         if isinstance(event, MessageDelta):
             print(event.delta, end="", flush=True)
@@ -282,7 +289,7 @@ with client.chat.stream(model="tfmf", messages=[{"role": "user", "content": "Wri
 curl -N https://your-endpoint/api/v1/chat \
   -H "Authorization: Bearer $TAI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"tfmf","stream":true,"messages":[{"role":"user","content":"..."}]}' \
+  -d '{"model":"giggle","stream":true,"messages":[{"role":"user","content":"..."}]}' \
   --max-time 5</pre>
           </div>
 
@@ -306,7 +313,7 @@ curl -N https://your-endpoint/api/v1/chat \
 
           <div class="code-block">
 <pre>assistant = client.assistants.create(
-    model="tfmf",                                  # required
+    model="giggle",                                  # required
     name="Tutor",
     instructions="You are a patient tutor. Answer briefly.",
     metadata={"team": "education"},                # optional, flat strings
@@ -341,7 +348,7 @@ print(assistant.created_at)</pre>
 
           <div class="code-block">
 <pre>thread = client.threads.create(
-    assistant_id=assistant.id,     # or model="tfmf"
+    assistant_id=assistant.id,     # or model="giggle"
     title="LoRA questions",
 )
 print(thread.id)                   # thrd_...</pre>
@@ -413,11 +420,11 @@ while page.has_more:
             <table class="styled-table">
               <thead><tr><th>Model</th><th>Description</th><th>Input / Output per 1M</th><th>Status</th></tr></thead>
               <tbody>
-                <tr><td><strong>GTC-2.5 mini</strong><br /><code class="code-inline">gtc-2.5-mini</code></td><td>Lightweight 64M base model</td><td>¥0.5 / ¥1</td><td><span class="badge green">Live</span></td></tr>
-                <tr><td><strong>TFMF</strong><br /><code class="code-inline">tfmf</code></td><td>Post-trained on Qwen3.5 by TAI Research</td><td>¥0.5 / ¥3</td><td><span class="badge green">Live</span></td></tr>
-                <tr><td><strong>Giggle</strong><br /><code class="code-inline">giggle</code></td><td>Alters · Giggle persona (TFMF + LoRA)</td><td>¥1 / ¥5</td><td><span class="badge amber">In training</span></td></tr>
-                <tr><td><strong>Bro</strong><br /><code class="code-inline">bro</code></td><td>Alters persona (TFMF + LoRA)</td><td>¥1 / ¥5</td><td><span class="badge amber">In training</span></td></tr>
-                <tr><td><strong>Sweetie</strong><br /><code class="code-inline">sweetie</code></td><td>Alters persona (TFMF + LoRA)</td><td>¥1 / ¥5</td><td><span class="badge amber">In training</span></td></tr>
+                <tr><td><strong>GTC-2.5 mini</strong><br /><code class="code-inline">gtc-2.5-mini</code></td><td>Lightweight 64M base model</td><td>¥0.5 / ¥1</td><td><span class="badge amber">Paused</span></td></tr>
+                <tr><td><strong>TFMF</strong><br /><code class="code-inline">tfmf</code></td><td>Post-trained on Qwen3.5 by TAI Research</td><td>¥0.5 / ¥3</td><td><span class="badge amber">Paused</span></td></tr>
+                <tr><td><strong>Giggle</strong><br /><code class="code-inline">giggle</code></td><td>Alters · Giggle persona (TFMF + LoRA)</td><td>¥1 / ¥5</td><td><span class="badge green">Live</span></td></tr>
+                <tr><td><strong>Bro</strong><br /><code class="code-inline">bro</code></td><td>Alters · Bro persona (TFMF + LoRA)</td><td>¥1 / ¥5</td><td><span class="badge green">Live</span></td></tr>
+                <tr><td><strong>Sweetie</strong><br /><code class="code-inline">sweetie</code></td><td>Alters · Sweetie persona (TFMF + LoRA)</td><td>¥1 / ¥5</td><td><span class="badge green">Live</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -427,10 +434,10 @@ while page.has_more:
     print(model.id, model.live, model.context_window,
           model.input_cny_per_1m, model.output_cny_per_1m)
 
-tfmf = client.models.retrieve("tfmf")      # raises ModelNotFoundError if unknown</pre>
+giggle = client.models.retrieve("giggle")      # raises ModelNotFoundError if unknown</pre>
           </div>
           <p>
-            Using a model that exists but is still training returns
+            Using a model that exists but is not currently available returns
             <code class="code-inline">409 model_not_available</code>.
           </p>
 
@@ -444,7 +451,7 @@ print(u.free_tokens)          # {"granted": 5000, "used": .., "remaining": ..}
 print(u.by_model)             # per-model request, token and cost breakdown</pre>
           </div>
 
-          <h2 id="billing">Billing &amp; Codes</h2>
+          <h2 id="billing">Billing</h2>
           <p>
             The API is prepaid: every new account starts with
             <strong>5,000 free tokens</strong>, then draws on its balance. Usage is billed per
@@ -465,17 +472,11 @@ print(u.by_model)             # per-model request, token and cost breakdown</pre
           </div>
 
           <p>
-            <strong>Redeem codes</strong> are the simplest way to top up. They are sold or handed
-            out however is convenient, and redeemed on the
-            <a href="dashboard.html">Dashboard</a>:
-          </p>
-          <div class="code-block">
-<pre>TAI-XXXX-XXXX-XXXX</pre>
-          </div>
-          <p>
-            Codes are not case sensitive and ignore spaces and dashes, so
-            <code class="code-inline">tai - xxxx - xxxx - xxxx</code> works too.
-          </p>
+              To top up, email
+              <a href="mailto:contact@tairesearch.net">contact@tairesearch.net</a>
+              with the amount you want to add and your account email. We confirm the payment and
+              add the credit to your account by hand. There is no card form and no code to redeem.
+            </p>
 
           <h2 id="errors">Errors</h2>
           <p>
@@ -492,7 +493,7 @@ print(u.by_model)             # per-model request, token and cost breakdown</pre
                 <tr><td>403</td><td><code class="code-inline">account_disabled</code></td><td><code class="code-inline">PermissionDeniedError</code></td><td>Account switched off.</td></tr>
                 <tr><td>404</td><td><code class="code-inline">not_found</code></td><td><code class="code-inline">NotFoundError</code></td><td>No such object, or it belongs to another account.</td></tr>
                 <tr><td>404</td><td><code class="code-inline">model_not_found</code></td><td><code class="code-inline">ModelNotFoundError</code></td><td>Unknown model id.</td></tr>
-                <tr><td>409</td><td><code class="code-inline">model_not_available</code></td><td><code class="code-inline">ModelNotAvailableError</code></td><td>Exists but still training.</td></tr>
+                <tr><td>409</td><td><code class="code-inline">model_not_available</code></td><td><code class="code-inline">ModelNotAvailableError</code></td><td>Exists but not currently available.</td></tr>
                 <tr><td>422</td><td><code class="code-inline">invalid_request</code></td><td><code class="code-inline">InvalidRequestError</code></td><td>Bad field; <code class="code-inline">param</code> names it.</td></tr>
                 <tr><td>429</td><td><code class="code-inline">rate_limited</code></td><td><code class="code-inline">RateLimitError</code></td><td>Slow down.</td></tr>
                 <tr><td>502</td><td><code class="code-inline">backend_unavailable</code></td><td><code class="code-inline">BackendUnavailableError</code></td><td>The model server failed or is unreachable.</td></tr>
@@ -571,7 +572,7 @@ from tai_sdk import AsyncTAI
 async def main():
     async with AsyncTAI() as client:
         reply = await client.chat.create(
-            model="tfmf",
+            model="giggle",
             messages=[{"role": "user", "content": "Hello!"}],
         )
         print(reply.content)
@@ -579,7 +580,7 @@ async def main():
         # Note: no `await` here. The async client returns an async generator,
         # so it is consumed with `async for` directly.
         stream = client.chat.stream(
-            model="tfmf",
+            model="giggle",
             messages=[{"role": "user", "content": "Count to three."}],
         )
         async for event in stream:
@@ -691,11 +692,35 @@ asyncio.run(main())</pre>
     })();
   </script>
 
+    <script>
+    /* Docs table of contents: on narrow screens it collapses into a button so the
+       article is not pushed a full screen down. */
+    (function () {
+      var toggle = document.getElementById('docsTocToggle');
+      var sidebar = document.getElementById('docsSidebar');
+      if (!toggle || !sidebar) return;
+      function close() {
+        sidebar.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      toggle.addEventListener('click', function () {
+        var open = sidebar.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      sidebar.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a')) close();
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1000) close();
+      });
+    })();
+    </script>
+
   <script src="config.js?v=dd074658b5"></script>
-  <script src="locales/zh.js?v=d2869b61a1"></script>
+  <script src="locales/zh.js?v=e6bfce6552"></script>
   <script src="i18n.js?v=ec7221fa40"></script>
   <script src="auth.js?v=414d7938ca"></script>
-  <script src="billing.js?v=15137451a6"></script>
+  <script src="billing.js?v=419cc79f6b"></script>
   <script>
   /* The nav is hidden below 900px, so a phone needs a way to open it - without
      this the login button is unreachable and there is no way to sign in. */

@@ -36,8 +36,8 @@
       } catch (e) { /* private mode / no storage */ }
     })();
   </script>
-  <meta name="description" content="TAI Developer Platform pricing — per-token pricing for GTC-2.5 mini, TFMF and the Giggle / Bro / Sweetie Alters personas." />
-  <link rel="stylesheet" href="theme.css?v=3acf74c18e" />
+  <meta name="description" content="TAI Developer Platform pricing — per-token pricing for the Alters personas: Giggle, Bro and Sweetie." />
+  <link rel="stylesheet" href="theme.css?v=647715e525" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     /* page-specific: CNY hero pill, wallet read-out, model blocks, estimate panel */
@@ -149,14 +149,14 @@
     <section>
       <div class="section-head">
         <h2>Model Pricing &amp; Performance</h2>
-        <p>Per-token billing with no monthly minimum. GTC-2.5 mini and TFMF are live today; the Alters personas are already priced and unlock once LoRA training completes.</p>
+        <p>Per-token billing with no monthly minimum. The Alters personas are live today. GTC-2.5 mini and TFMF are paused for now.</p>
       </div>
 
       <!-- GTC-2.5 mini -->
       <div class="model-group">
         <div class="row row-center model-head">
           <h3>GTC-2.5 mini</h3>
-          <span class="badge green">Live</span>
+          <span class="badge amber">Paused</span>
         </div>
         <p class="section-intro">
           Lightweight 64M base model for basic conversation, knowledge Q&amp;A and simple text
@@ -204,7 +204,7 @@
       <div class="model-group">
         <div class="row row-center model-head">
           <h3>TFMF</h3>
-          <span class="badge green">Live</span>
+          <span class="badge amber">Paused</span>
         </div>
         <p class="section-intro">
           TAI Research's language model, post-trained on Qwen3.5.
@@ -251,7 +251,7 @@
       <div class="model-group">
         <h3>Alters</h3>
         <p class="section-intro">
-          Three personas fine-tuned on TFMF with LoRA. Currently in training — pricing is already fixed at ¥1 input / ¥5 output per 1M tokens.
+          Three personas fine-tuned on TFMF with LoRA. Live today at ¥1 input / ¥5 output per 1M tokens.
         </p>
 
         <div class="grid grid-3">
@@ -259,7 +259,7 @@
           <div class="card">
             <div class="row row-center model-head">
               <h3>Giggle</h3>
-              <span class="badge amber">In training</span>
+              <span class="badge green">Live</span>
             </div>
             <p class="muted" style="margin:14px 0;">
               Wry, quick-witted banter with a teasing edge — a sparring partner rather than a cheerleader.
@@ -282,7 +282,7 @@
           <div class="card">
             <div class="row row-center model-head">
               <h3>Bro</h3>
-              <span class="badge amber">In training</span>
+              <span class="badge green">Live</span>
             </div>
             <p class="muted" style="margin:14px 0;">
               Alters · Bro — blunt, practical conversation about gaming, sports, study and tech.
@@ -305,7 +305,7 @@
           <div class="card">
             <div class="row row-center model-head">
               <h3>Sweetie</h3>
-              <span class="badge amber">In training</span>
+              <span class="badge green">Live</span>
             </div>
             <p class="muted" style="margin:14px 0;">
               Alters · Sweetie — a warmer, more considered voice for everyday conversation.
@@ -344,12 +344,12 @@
 
             <div class="field">
               <label for="modelSelect">Select Model</label>
-              <select id="modelSelect">
-                <option value="gtc-2.5-mini">GTC-2.5 mini</option>
-                <option value="tfmf">TFMF</option>
+                            <select id="modelSelect">
                 <option value="giggle">Giggle</option>
                 <option value="bro">Bro</option>
                 <option value="sweetie">Sweetie</option>
+                <option value="gtc-2.5-mini">GTC-2.5 mini (paused)</option>
+                <option value="tfmf">TFMF (paused)</option>
               </select>
             </div>
 
@@ -414,10 +414,10 @@
         </div>
 
         <div class="card card-soft">
-          <h3>What payment methods do you accept?</h3>
+          <h3>How do I add credit?</h3>
           <p class="muted">
-            We accept Alipay, WeChat Pay, and major credit cards. All transactions are processed
-            securely.
+            Email us at contact@tairesearch.net with the amount you want to add and your
+            account email. We confirm the payment and add the credit to your account by hand.
           </p>
         </div>
 
@@ -536,10 +536,10 @@
   </script>
   <!-- i18n: English lives in the markup, locales/zh.js supplies the Chinese strings -->
   <script src="config.js?v=dd074658b5"></script>
-  <script src="locales/zh.js?v=d2869b61a1"></script>
+  <script src="locales/zh.js?v=e6bfce6552"></script>
   <script src="i18n.js?v=ec7221fa40"></script>
   <script src="auth.js?v=414d7938ca"></script>
-  <script src="billing.js?v=15137451a6"></script>
+  <script src="billing.js?v=419cc79f6b"></script>
   <script>
   document.getElementById('addCreditBtn').addEventListener('click', function () {
     window.TAIBilling.open('credit');

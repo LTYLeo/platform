@@ -30,7 +30,7 @@ Every non-2xx response is:
 | `insufficient_balance` | 402 | balance exhausted (reserved; not enforced yet) |
 | `not_found` | 404 | no such object, or it belongs to another account |
 | `invalid_request` | 422 | validation failed |
-| `model_not_available` | 409 | the model exists but is not live (e.g. still training) |
+| `model_not_available` | 409 | the model exists but is not available right now |
 | `model_not_found` | 404 | unknown model id |
 | `rate_limited` | 429 | too many requests |
 | `backend_unavailable` | 502 | the model backend failed |
