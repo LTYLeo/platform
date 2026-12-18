@@ -128,7 +128,7 @@ if ALLOWED_ORIGINS:
         allow_origins=ALLOWED_ORIGINS,
         allow_credentials=True,
         allow_methods=["GET", "POST", "DELETE"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "Authorization", "ngrok-skip-browser-warning"],
     )
 
 
@@ -224,13 +224,13 @@ def row_to_user(row: sqlite3.Row) -> UserOut:
 # Health
 # --------------------------------------------------------------------------- #
 
-@app.get("/api/health")
 @app.on_event("startup")
 def _announce_notifications():
     # Printed once so "no email arrived" is never a silent mystery.
     print("[startup] " + notify.describe(), flush=True)
 
 
+@app.get("/api/health")
 def health() -> dict:
     return {"status": "ok"}
 
