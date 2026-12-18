@@ -1,6 +1,6 @@
 {
   "object": "endpoint",
-  "base_url": "https://synchronistical-dede-coeducationally.ngrok-free.dev",
-  "note": "Stable entry point: /api/* reaches the Developer Platform, everything else reaches Sigma.",
-  "updated_at": "2026-10-01T09:18:07Z"
+  "base_url": "https://api.tairesearch.net",
+  "note": "Stable entry point for the Developer Platform API.",
+  "updated_at": "2026-12-18T14:24:06Z"
 }
