@@ -30,5 +30,5 @@
 window.TAI_CONFIG = {
   // Overridden at runtime by api-endpoint.json (see auth.js), so moving the
   // tunnel is a one-file change rather than a rebuild of the site.
-  apiBase: 'https://synchronistical-dede-coeducationally.ngrok-free.dev'
+  apiBase: 'https://api.tairesearch.net'
 };
